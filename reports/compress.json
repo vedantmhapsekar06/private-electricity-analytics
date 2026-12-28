@@ -1,0 +1,129 @@
+{
+ "train_hours": 26417,
+ "test_hours": 7572,
+ "base_rate": {
+  "laundry": 0.20404120443740095,
+  "heater_ac": 0.5569202324352879
+ },
+ "rows": [
+  {
+   "sent": "all 60 readings",
+   "numbers": 60,
+   "useful": 0.8817355507013729,
+   "attack_laundry": 0.7416200989828404,
+   "attack_heater_ac": 0.95266081120099
+  },
+  {
+   "sent": "hourly total only",
+   "numbers": 1,
+   "useful": 0.8587767459769867,
+   "attack_laundry": 0.6680032625568975,
+   "attack_heater_ac": 0.8720994470256824
+  },
+  {
+   "sent": "PCA",
+   "numbers": 1,
+   "useful": 0.8599567186296275,
+   "attack_laundry": 0.6551244856613417,
+   "attack_heater_ac": 0.8628150835080632
+  },
+  {
+   "sent": "compressive (weight 0)",
+   "numbers": 1,
+   "useful": 0.8749601754430543,
+   "attack_laundry": 0.6358530088173875,
+   "attack_heater_ac": 0.8702389766494075
+  },
+  {
+   "sent": "compressive (weight 1)",
+   "numbers": 1,
+   "useful": 0.8760367997055845,
+   "attack_laundry": 0.6408161117474063,
+   "attack_heater_ac": 0.8381201347042186
+  },
+  {
+   "sent": "compressive (weight 10)",
+   "numbers": 1,
+   "useful": 0.8183803349199865,
+   "attack_laundry": 0.5898365660890609,
+   "attack_heater_ac": 0.7694202410440742
+  },
+  {
+   "sent": "compressive (weight 100)",
+   "numbers": 1,
+   "useful": 0.7360663264209165,
+   "attack_laundry": 0.5697989038539087,
+   "attack_heater_ac": 0.7397704345515119
+  },
+  {
+   "sent": "PCA",
+   "numbers": 2,
+   "useful": 0.8685972164554372,
+   "attack_laundry": 0.6874073143346848,
+   "attack_heater_ac": 0.9169404090391351
+  },
+  {
+   "sent": "compressive (weight 0)",
+   "numbers": 2,
+   "useful": 0.8804928569892831,
+   "attack_laundry": 0.6977120755950972,
+   "attack_heater_ac": 0.9142149422163572
+  },
+  {
+   "sent": "compressive (weight 1)",
+   "numbers": 2,
+   "useful": 0.8804393154727583,
+   "attack_laundry": 0.6982473690399674,
+   "attack_heater_ac": 0.9072358104853431
+  },
+  {
+   "sent": "compressive (weight 10)",
+   "numbers": 2,
+   "useful": 0.8551923613358489,
+   "attack_laundry": 0.6723920351943761,
+   "attack_heater_ac": 0.8843298733711077
+  },
+  {
+   "sent": "compressive (weight 100)",
+   "numbers": 2,
+   "useful": 0.816737824994213,
+   "attack_laundry": 0.608465518972606,
+   "attack_heater_ac": 0.8787905528930343
+  },
+  {
+   "sent": "PCA",
+   "numbers": 4,
+   "useful": 0.8778551868815326,
+   "attack_laundry": 0.7009642155070253,
+   "attack_heater_ac": 0.9377556671297463
+  },
+  {
+   "sent": "compressive (weight 0)",
+   "numbers": 4,
+   "useful": 0.8816768435105029,
+   "attack_laundry": 0.7111478390393177,
+   "attack_heater_ac": 0.9354014532760203
+  },
+  {
+   "sent": "compressive (weight 1)",
+   "numbers": 4,
+   "useful": 0.8809719383816026,
+   "attack_laundry": 0.7028165595703906,
+   "attack_heater_ac": 0.9333827630480134
+  },
+  {
+   "sent": "compressive (weight 10)",
+   "numbers": 4,
+   "useful": 0.863445852424223,
+   "attack_laundry": 0.6751228425698166,
+   "attack_heater_ac": 0.9295892680502982
+  },
+  {
+   "sent": "compressive (weight 100)",
+   "numbers": 4,
+   "useful": 0.8393615589502569,
+   "attack_laundry": 0.6188988816775427,
+   "attack_heater_ac": 0.9163682801180516
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private electricity analytics</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231861b5'/><path d='M18 5 8 18h6l-1 9 11-14h-7z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <strong class="brand">Private electricity analytics</strong>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="t1" aria-controls="reveal" aria-selected="true">What raw data reveals</button>
+      <button role="tab" id="t2" aria-controls="share" aria-selected="false" tabindex="-1">What leaves the home</button>
+      <button role="tab" id="t3" aria-controls="forecast" aria-selected="false" tabindex="-1">Demand forecast</button>
+      <button role="tab" id="t4" aria-controls="unusual" aria-selected="false" tabindex="-1">Unusual usage</button>
+      <button role="tab" id="t5" aria-controls="results" aria-selected="false" tabindex="-1">Results</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <p id="message" class="message" role="alert" hidden></p>
+
+  <section id="reveal" role="tabpanel" aria-labelledby="t1">
+    <h1>One home's meter is a diary</h1>
+    <p class="lead">This is a real house near Paris. The line is all a smart meter sends. The bars below it come from separate appliance sensors and show what was really running.</p>
+    <div class="card controls">
+      <label>Day <input type="date" id="reveal-date"></label>
+      <div class="actions"><button class="btn" id="busy-day">A busy day</button><button class="btn" id="quiet-day">A quiet day</button></div>
+    </div>
+    <div class="card"><h3 id="reveal-title"></h3><div id="reveal-chart" class="chart"></div></div>
+    <h2>How well an attacker does with raw readings</h2>
+    <div id="attack-tiles" class="tiles"></div>
+  </section>
+
+  <section id="share" role="tabpanel" aria-labelledby="t2" hidden>
+    <h1>What leaves the home</h1>
+    <p class="lead">The utility needs the area total, not each home. Pick a home and see what it would upload under each method, and what total the utility gets back.</p>
+    <div class="card controls">
+      <label>Home <select id="share-home"></select></label>
+      <label>Day <input type="date" id="share-date"></label>
+      <label>Privacy budget ε: <output id="share-eps-out"></output><input type="range" id="share-eps" min="0" max="4" step="1" value="2"></label>
+      <span class="muted">Lower ε means more noise and stronger privacy.</span>
+    </div>
+    <div class="three" id="payloads"></div>
+    <div class="card"><h3>Area total the utility recovers</h3><div id="share-chart" class="chart"></div></div>
+    <div id="share-tiles" class="tiles"></div>
+  </section>
+
+  <section id="forecast" role="tabpanel" aria-labelledby="t3" hidden>
+    <h1>Forecasting demand from protected totals</h1>
+    <p class="lead">The model predicts each hour of the next day for the whole area. It is trained on July 2010 to June 2012, tested on the year after, and sees only the totals the chosen method released.</p>
+    <div class="card controls">
+      <label>Method <select id="fc-method"><option value="masked">Masked upload + DP noise</option><option value="local">Local DP, no cooperation needed</option></select></label>
+      <label>Day <input type="date" id="fc-date"></label>
+      <label>Privacy budget ε: <output id="fc-eps-out"></output><input type="range" id="fc-eps" min="0" max="4" step="1" value="2"></label>
+    </div>
+    <div class="card"><h3 id="fc-title"></h3><div id="fc-chart" class="chart"></div></div>
+    <div id="fc-tiles" class="tiles"></div>
+  </section>
+
+  <section id="unusual" role="tabpanel" aria-labelledby="t4" hidden>
+    <h1>Unusual usage is checked inside the home</h1>
+    <p class="lead">The meter compares today with the home's own last 8 weeks. The household sees the alert. The utility only gets one yes/no answer, which is sometimes flipped on purpose.</p>
+    <div class="card controls">
+      <label>Home <select id="un-home"></select></label>
+      <label>Day <input type="date" id="un-date"></label>
+      <label>Add a test event <select id="un-kind"></select></label>
+      <label>Privacy budget ε: <output id="un-eps-out"></output><input type="range" id="un-eps" min="0" max="4" step="1" value="2"></label>
+    </div>
+    <div class="card"><h3 id="un-title"></h3><div id="un-chart" class="chart"></div></div>
+    <div id="un-tiles" class="tiles"></div>
+  </section>
+
+  <section id="results" role="tabpanel" aria-labelledby="t5" hidden>
+    <h1>Measured results</h1>
+    <p class="lead">Tested on July 2012 to June 2013. Noise experiments are repeated with five random seeds. ε covers one home for one day.</p>
+    <div class="card"><h3>Forecast error by privacy budget</h3><div id="res-chart" class="chart"></div><div class="scroll"><table id="res-forecast"></table></div></div>
+    <div class="card"><h3>Finding a home in "anonymous" data</h3><p class="muted">The attacker knows each home's past usage and tries to match four weeks of pseudonymous data.</p><div class="scroll"><table id="res-link"></table></div></div>
+    <div class="card"><h3>Sending compressed numbers instead of 60 readings an hour</h3><p class="muted">Scores are ROC AUC on 2010 data from the one real home: 0.5 is guessing, 1 is perfect. High is good for the useful task and bad for the attacks.</p><div class="scroll"><table id="res-comp"></table></div></div>
+    <div class="card"><h3>Detecting unusual days</h3><p class="muted">Tested on real days with labelled events added to 3% of them.</p><div class="scroll"><table id="res-anom"></table></div></div>
+    <h2>Where each course module is used</h2>
+    <div class="card scroll"><table id="modules"></table></div>
+  </section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
