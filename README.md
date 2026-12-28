@@ -3,6 +3,24 @@
 Forecasts an area's electricity demand and detects unusual usage without collecting any home's raw readings.
 Built for *Security and Privacy for Machine Learning* (216H17C701), IA-1.
 
+## Dashboard
+
+**What raw data reveals.** The meter line alone exposes a real home's routine. The bars show which appliances were running.
+
+![Meter readings for one day with appliance activity below](docs/reveal.png)
+
+**What leaves the home.** Raw readings beside the masked upload and the local DP report, and the area total recovered from each.
+
+![Raw, masked and local DP versions of one home's day, with the recovered area totals](docs/share.png)
+
+**Demand forecast.** Predictions made from protected totals only. The app shows one noise draw (9.3%); the results below average five (9.4%).
+
+![Forecast from protected totals against actual demand](docs/forecast.png)
+
+**Unusual usage.** The check runs in the home, and the utility gets a single yes/no answer. This event was added for the demo.
+
+![A day with a supply loss flagged as unusual](docs/unusual.png)
+
 ## Run the demo
 
 ```

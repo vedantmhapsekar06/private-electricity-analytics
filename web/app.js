@@ -173,7 +173,7 @@ function openTab(tab) {
   run(tab.getAttribute("aria-controls"));
 }
 tabs.forEach((t, i) => {
-  t.addEventListener("click", () => openTab(t));
+  t.addEventListener("click", () => { history.replaceState(null, "", "#" + t.getAttribute("aria-controls")); openTab(t); });
   t.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
@@ -197,5 +197,8 @@ tabs.forEach((t, i) => {
   for (const [name, ids] of Object.entries({ reveal: ["reveal-date"], share: ["share-home", "share-date", "share-eps"], forecast: ["fc-method", "fc-date", "fc-eps"], unusual: ["un-home", "un-date", "un-kind", "un-eps"] }))
     for (const id of ids) $("#" + id).addEventListener("change", () => run(name));
   for (const id of ["share", "fc", "un"]) $(`#${id}-eps`).addEventListener("input", () => { $(`#${id}-eps-out`).textContent = eps(id); });
-  run("reveal");
+  // Links such as #forecast or #unusual&un-home=2&un-kind=2 open a tab with its controls set.
+  const [name, ...set] = location.hash.slice(1).split("&");
+  for (const [id, v] of new URLSearchParams(set.join("&"))) { const c = document.getElementById(id); if (c && "value" in c) c.value = v; }
+  openTab(tabs.find((t) => t.getAttribute("aria-controls") === name) || tabs[0]);
 })();
